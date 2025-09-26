@@ -1,0 +1,45 @@
+{
+    "id": "vk-lab3-env",
+    "name": "VK Lab3",
+    "values": [
+      {
+        "key": "base_url",
+        "value": "https://api.vk.com/method",
+        "enabled": true
+      },
+      {
+        "key": "oauth_url",
+        "value": "https://oauth.vk.com",
+        "enabled": true
+      },
+      {
+        "key": "v",
+        "value": "5.131",
+        "enabled": true
+      },
+      {
+        "key": "client_id",
+        "value": "",
+        "enabled": true
+      },
+      {
+        "key": "client_secret",
+        "value": "",
+        "enabled": true
+      },
+      {
+        "key": "redirect_uri",
+        "value": "https://oauth.vk.com/blank.html",
+        "enabled": true
+      },
+      {
+        "key": "access_token",
+        "value": "",
+        "enabled": true
+      }
+    ],
+    "_postman_variable_scope": "environment",
+    "_postman_exported_at": "2025-04-29T00:00:00.000Z",
+    "_postman_exported_using": "Postman/10.0"
+  }
+  
