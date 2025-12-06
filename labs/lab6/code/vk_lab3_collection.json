@@ -1,0 +1,363 @@
+{
+    "info": {
+      "name": "VK API Lab 3",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "_postman_id": "vk-lab3-collection"
+    },
+    "variable": [
+      { "key": "base_url",      "value": "https://api.vk.com/method" },
+      { "key": "oauth_url",     "value": "https://oauth.vk.com" },
+      { "key": "v",             "value": "5.131" },
+      { "key": "client_id",     "value": "" },
+      { "key": "client_secret", "value": "" },
+      { "key": "redirect_uri",  "value": "https://oauth.vk.com/blank.html" },
+      { "key": "access_token",  "value": "" }
+    ],
+    "item": [
+      {
+        "name": "1. Знакомство с API",
+        "item": [
+          {
+            "name": "1h. Авторизация пользователя",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{oauth_url}}/authorize?client_id={{client_id}}&display=page&redirect_uri={{redirect_uri}}&scope=friends,photos,docs,audio,offline&response_type=token&v={{v}}",
+                "host": ["{{oauth_url}}"],
+                "path": ["authorize"],
+                "query": [
+                  { "key": "client_id",     "value": "{{client_id}}" },
+                  { "key": "display",       "value": "page" },
+                  { "key": "redirect_uri",  "value": "{{redirect_uri}}" },
+                  { "key": "scope",         "value": "friends,photos,docs,audio,offline" },
+                  { "key": "response_type", "value": "token" },
+                  { "key": "v",             "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "1f. Узнать схему ответа (execute)",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/execute?code=return%20API.users.get({%22user_id%22:1});&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["execute"],
+                "query": [
+                  { "key": "code",         "value": "return API.users.get({\"user_id\":1});" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "3. Методы users",
+        "item": [
+          {
+            "name": "3a. Найти метод users.search",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.search?v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.search"],
+                "query": [
+                  { "key": "v", "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "3b. Поиск пользователя (q)",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.search?q=Иван+Иванов&v={{v}}&access_token={{access_token}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.search"],
+                "query": [
+                  { "key": "q",            "value": "Иван Иванов" },
+                  { "key": "v",            "value": "{{v}}" },
+                  { "key": "access_token", "value": "{{access_token}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "3c. Ограничить count=2",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.search?q=Иван+Иванов&count=2&v={{v}}&access_token={{access_token}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.search"],
+                "query": [
+                  { "key": "q",            "value": "Иван Иванов" },
+                  { "key": "count",        "value": "2" },
+                  { "key": "v",            "value": "{{v}}" },
+                  { "key": "access_token", "value": "{{access_token}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "3d. Доп. поля (fields=city,university)",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.search?q=Иван+Иванов&count=2&fields=city,university&v={{v}}&access_token={{access_token}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.search"],
+                "query": [
+                  { "key": "q",            "value": "Иван Иванов" },
+                  { "key": "count",        "value": "2" },
+                  { "key": "fields",       "value": "city,university" },
+                  { "key": "v",            "value": "{{v}}" },
+                  { "key": "access_token", "value": "{{access_token}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "3e. Фильтрация по city/university",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.search?q=Иван+Иванов&city=1&university=123&v={{v}}&access_token={{access_token}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.search"],
+                "query": [
+                  { "key": "q",            "value": "Иван Иванов" },
+                  { "key": "city",         "value": "1" },
+                  { "key": "university",   "value": "123" },
+                  { "key": "v",            "value": "{{v}}" },
+                  { "key": "access_token", "value": "{{access_token}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "3f. Подписчики пользователя",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/users.getFollowers?user_id=1&count=10&fields=city&v={{v}}&access_token={{access_token}}",
+                "host": ["{{base_url}}"],
+                "path": ["users.getFollowers"],
+                "query": [
+                  { "key": "user_id",      "value": "1" },
+                  { "key": "count",        "value": "10" },
+                  { "key": "fields",       "value": "city" },
+                  { "key": "v",            "value": "{{v}}" },
+                  { "key": "access_token", "value": "{{access_token}}" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "4. Методы database",
+        "item": [
+          {
+            "name": "4a. database.getCountries",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/database.getCountries?need_all=1&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["database.getCountries"],
+                "query": [
+                  { "key": "need_all", "value": "1" },
+                  { "key": "v",        "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "4b. database.getCities",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/database.getCities?country_id=1&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["database.getCities"],
+                "query": [
+                  { "key": "country_id", "value": "1" },
+                  { "key": "v",          "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "4c. database.getSchools",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/database.getSchools?city_id=1&q=Школа&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["database.getSchools"],
+                "query": [
+                  { "key": "city_id", "value": "1" },
+                  { "key": "q",       "value": "Школа" },
+                  { "key": "v",       "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "4d. database.getUniversities",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/database.getUniversities?city_id=1&q=Университет&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["database.getUniversities"],
+                "query": [
+                  { "key": "city_id", "value": "1" },
+                  { "key": "q",       "value": "Университет" },
+                  { "key": "v",       "value": "{{v}}" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "5. Методы аудио",
+        "item": [
+          {
+            "name": "5a. audio.get",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/audio.get?owner_id=1&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["audio.get"],
+                "query": [
+                  { "key": "owner_id",     "value": "1" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "6. Методы docs",
+        "item": [
+          {
+            "name": "6b. docs.get",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/docs.get?owner_id=1&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["docs.get"],
+                "query": [
+                  { "key": "owner_id",     "value": "1" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "6d. docs.getUploadServer",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/docs.getUploadServer?owner_id=1&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["docs.getUploadServer"],
+                "query": [
+                  { "key": "owner_id",     "value": "1" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "7. Методы photos",
+        "item": [
+          {
+            "name": "7b. photos.getAll",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/photos.getAll?owner_id=1&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["photos.getAll"],
+                "query": [
+                  { "key": "owner_id",     "value": "1" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "7c. photos.getComments",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/photos.getComments?photo_id=1&owner_id=1&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["photos.getComments"],
+                "query": [
+                  { "key": "photo_id",     "value": "1" },
+                  { "key": "owner_id",     "value": "1" },
+                  { "key": "access_token", "value": "{{access_token}}" },
+                  { "key": "v",            "value": "{{v}}" }
+                ]
+              }
+            }
+          },
+          {
+            "name": "7d. photos.getUploadServer",
+            "request": {
+              "method": "GET",
+              "header": [],
+              "url": {
+                "raw": "{{base_url}}/photos.getUploadServer?album_id=0&group_id=0&access_token={{access_token}}&v={{v}}",
+                "host": ["{{base_url}}"],
+                "path": ["photos.getUploadServer"],
+                "query": [
+                  { "key": "album_id",      "value": "0" },
+                  { "key": "group_id",      "value": "0" },
+                  { "key": "access_token",  "value": "{{access_token}}" },
+                  { "key": "v",             "value": "{{v}}" }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  
